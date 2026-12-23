@@ -4,7 +4,8 @@
 // finalists, validates the winner as exactly one sentence, and writes it
 // to entry.txt. No dependencies; Node >= 22 (native TypeScript stripping).
 
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 type Family = "apology" | "gratitude" | "confession" | "goodbye" | "ordinary-moment";
 
@@ -276,9 +277,12 @@ function main(): void {
 
   const problems = validate(final.text);
   if (problems.length) throw new Error(`final entry failed validation: ${problems.join("; ")}`);
-  writeFileSync(new URL("./entry.txt", import.meta.url), `${final.text}\n`, "utf8");
+  const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(outputDir, { recursive: true });
+  const outputPath = join(outputDir, "entry.txt");
+  writeFileSync(outputPath, `${final.text}\n`, "utf8");
   console.log(`\nFINAL (${final.text.length} chars, one sentence, <= 240): ${final.text}`);
-  console.log("written to entry.txt");
+  console.log(`written to ${outputPath}`);
 }
 
 main();

@@ -29,10 +29,10 @@ The top 16 then play a seeded single-elimination tournament, each head-to-head d
 Requires Node.js ≥ 22. No dependencies.
 
 ```sh
-node main.ts
+MAKEFUN_OUTPUT_DIR=/tmp/unsent-out node main.ts
 ```
 
-This prints the ranked candidates, the full tournament bracket, the compression attempts, and the final sentence, and rewrites `entry.txt`.
+This prints the ranked candidates, the full tournament bracket, the compression attempts, and the final sentence, and writes the entry to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`).
 
 ## License
 
